@@ -1,54 +1,52 @@
 package com.poly.sof309.ui.tests;
 
-import com.poly.sof309.ui.pages.LoginPage;
+import com.poly.sof309.ui.pages.*;
 import org.junit.jupiter.api.*;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
-import java.time.Duration;
+import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * =========================================================================
- * [Y4] KỊCH BẢN CHẠY SELENIUM TEST TRÊN TRÌNH DUYỆT THỰC TẾ
- * Hỗ trợ cả chế độ có giao diện (Local) và chế độ Headless (GitHub Actions).
- * =========================================================================
- */
-public class LoginTest {
-    private WebDriver driver;
-    private LoginPage loginPage;
-    private final String BASE_URL = "http://localhost:8080/login"; // URL web của sinh viên
+@Tag("ui")
+public class LoginTest extends BaseUiTest {
+    @Test
+    @DisplayName("UI_LOGIN_01 - Khách vừa đăng ký đăng nhập thành công")
+    public void testLoginSuccess() {
+        String email = newEmail();
+        String password = "Khach123!";
+        RegisterPage registerPage = new RegisterPage(driver, baseUrl);
+        registerPage.open();
+        registerPage.register("QA Khang", "0912345678", email, password, password);
+        assertEquals("Đăng ký thành công, bạn có thể đăng nhập.", registerPage.success());
 
-    @BeforeEach
-    public void setUp() {
-        ChromeOptions options = new ChromeOptions();
-        // Kiểm tra nếu đang chạy trên CI/CD GitHub Actions thì tự bật Headless
-        if (Boolean.parseBoolean(System.getenv("CI"))) {
-            options.addArguments("--headless=new");
-            options.addArguments("--no-sandbox");
-            options.addArguments("--disable-dev-shm-usage");
-        }
-        
-        driver = new ChromeDriver(options);
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(5));
-        driver.manage().window().maximize();
-        loginPage = new LoginPage(driver);
-    }
+        LoginPage loginPage = new LoginPage(driver, baseUrl);
+        loginPage.open();
+        loginPage.login(email, password);
 
-    @AfterEach
-    public void tearDown() {
-        if (driver != null) {
-            driver.quit();
-        }
+        loginPage.waitForPath("/home");
+        assertEquals(baseUrl + "/home", loginPage.currentUrl());
     }
 
     @Test
-    @DisplayName("Test giao diện đăng nhập thành công")
-    @Disabled("Bỏ comment @Disabled khi đã khởi động web ở local để chạy thật")
-    public void testLoginSuccessUI() {
-        driver.get(BASE_URL);
-        loginPage.login("admin", "123");
-        Assertions.assertTrue(driver.getCurrentUrl().contains("/home") || driver.getCurrentUrl().contains("/dashboard"),
-                "Sau khi đăng nhập thành công phải chuyển về trang chủ");
+    @DisplayName("UI_LOGIN_02 - Tài khoản có thật nhưng mật khẩu sai")
+    public void testLoginWrongPassword() {
+        String email = newEmail();
+        RegisterPage registerPage = new RegisterPage(driver, baseUrl);
+        registerPage.open();
+        registerPage.register("QA Khang", "0912345678", email, "Khach123!", "Khach123!");
+        assertEquals("Đăng ký thành công, bạn có thể đăng nhập.", registerPage.success());
+
+        LoginPage loginPage = new LoginPage(driver, baseUrl);
+        loginPage.open();
+        loginPage.login(email, "Khach123@");
+
+        assertEquals("Mật khẩu không đúng hoặc tài khoản đang bị khóa.", loginPage.error());
+    }
+
+    @Test
+    @DisplayName("UI_LOGIN_03 - Email chưa đăng ký")
+    public void testLoginUnknownEmail() {
+        LoginPage loginPage = new LoginPage(driver, baseUrl);
+        loginPage.open();
+        loginPage.login(newEmail(), "Khach123!");
+
+        assertEquals("Email này chưa có trong hệ thống.", loginPage.error());
     }
 }
-

@@ -126,3 +126,28 @@ Ca đầu vào sai đạt khi hệ thống từ chối đúng mong đợi. asser
 | ID lỗi | ID test | Phiên bản mã | Dữ liệu và bước tái hiện | Mong đợi | Thực tế | Mức độ | Retest | Bằng chứng |
 |---|---|---|---|---|---|---|---|---|
 | Ghi khi có lỗi | TC_JU_xxx / TC_LOGIN_xxx | Commit đang chạy | Chép đúng dữ liệu và phương thức | Theo Test Cases | Kết quả / trace | Theo ảnh hưởng | Đạt / chưa đạt | XML/TXT/ảnh |
+
+## Tuần 3 — Selenium Page Object Model (Y4 phần 1)
+
+Theo README Assignment, Tuần 3 triển khai POM và WebDriverWait. Slide 3 cung cấp các kỹ thuật JUnit bổ trợ, lộ trình Assignment dùng Selenium ở bước này.
+
+| Nhân lực | Ngày cập nhật | Phương thức | Công việc |
+|---|---|---|---|
+| Nguyễn Lâm Phú Khang | 26/11/2026 | Selenium 4 / JUnit 5 | Rà soát 3 Page Object LoginPage, RegisterPage, CategoryPage theo JSP Celine |
+| Nguyễn Lâm Phú Khang | 26/11/2026 | Chrome trên máy cá nhân | Chạy 3 ca Login, 4 ca Register, 1 luồng CRUD danh mục |
+| Nguyễn Lâm Phú Khang | Sau lần chạy | Surefire / GitHub | Ghi kết quả 8 ca, ảnh Chrome và link commit để nghiệm thu |
+
+Locators nằm trong pages, thao tác/trình tự và assertion nằm trong tests. BasePage dùng explicit wait 15 giây. Mỗi test có Chrome mới, timeout tải trang 30 giây, implicit wait bằng 0. Maven profile ui chọn ba lớp UI. Chạy Maven mặc định loại tag ui để môi trường chỉ có JUnit vẫn thực thi được.
+
+Dữ liệu đăng ký có email UUID mới. Các lần chạy tạo tài khoản khách QA trong DB thử; ghi lại và dọn bằng quy trình quản trị khi cần. CRUD chỉ tạo/xóa danh mục có tên QA_W3_UUID do test sinh. Luồng sửa/ẩn/hiện/xóa nằm trong một test để giữ cùng bản ghi. Test thử dọn bản ghi của mình khi gặp lỗi.
+
+| Mốc | Điều kiện |
+|---|---|
+| Entry UI | Web /login và /register truy cập được, SQL Server thử có đủ schema, Chrome đã cài, có ADMIN hợp lệ |
+| Entry CRUD | Admin mẫu từ SQL hoặc biến CELINE_ADMIN_EMAIL / CELINE_ADMIN_PASSWORD |
+| Tạm dừng | Web không mở, DB lỗi, sai tài khoản hoặc ChromeDriver chưa tải được. Giữ log |
+| Exit Tuần 3 | 8 ca chạy trên web thật, 0 failures/errors/skipped, có bằng chứng Chrome tự nhập/bấm và report |
+| Kiểm tra hồi quy | 79 JUnit Controller vẫn đạt |
+| Trạng thái hiện tại | Mã UI đã biên dịch, JUnit 79/79 đạt. 8 ca UI còn chờ chạy với Tomcat/SQL Server của sinh viên |
+
+Lệnh UI: `mvn -Pui test -DbaseUrl=http://localhost:8080/celine-closset-web`. Đổi context theo Eclipse. Có thể chạy headless với `-Dheadless=true`. Hướng dẫn ở TUAN3_SELENIUM.md.

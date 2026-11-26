@@ -116,3 +116,18 @@ Sau mỗi lần chạy, ghi PASS / FAIL / ERROR / SKIPPED, thời gian, phiên b
 JUnit xác nhận logic Controller với DAO giả lập. Phần ghi SQL, render JSP và quy tắc khóa tài khoản tại DAO cần có bằng chứng kiểm thử tương ứng.
 
 Lần kiểm tra hiện tại chạy trên Linux bằng Temurin JDK 21.0.13, Maven 3.9.9. Tổng 79 lượt đạt, 0 failures/errors/skipped. Thời điểm kết thúc 20/11/2026 15:41:35 giờ Việt Nam. Sinh viên ghi riêng kết quả lần chạy trên Eclipse/Windows.
+
+## Tuần 3 — Selenium POM, 8 ca UI
+
+79 ca JUnit ở phần trên được giữ riêng với 8 ca UI bên dưới. UI cần Tomcat và SQL Server thử đang chạy. Mỗi ca mở Chrome mới. Trạng thái 8 ca hiện là Chưa chạy trên web/SQL Server, chờ bằng chứng máy sinh viên.
+
+| ID | Lớp và phương thức | Tiền điều kiện | Dữ liệu thử cụ thể | Bước thực hiện | Kết quả mong đợi | Kết quả thực tế |
+| --- | --- | --- | --- | --- | --- | --- |
+| UI_LOGIN_01 | LoginTest#testLoginSuccess | Web đang chạy, DB thử cho phép đăng ký | Email qa_<UUID>@example.com; Khach123!; QA Khang; 0912345678 | 1. Mở đăng ký, tạo khách.<br>2. Xác nhận thông báo thành công.<br>3. Mở login, nhập đúng dữ liệu.<br>4. Bấm đăng nhập. | URL chính xác kết thúc /home. | Chưa chạy trên web/SQL Server |
+| UI_LOGIN_02 | LoginTest#testLoginWrongPassword | Khách được tạo trong cùng ca | Email ngẫu nhiên; mật khẩu đăng ký Khach123!; mật khẩu đăng nhập Khach123@ | 1. Đăng ký khách.<br>2. Mở login.<br>3. Nhập đúng email và sai mật khẩu. | Hiện “Mật khẩu không đúng hoặc tài khoản đang bị khóa.” | Chưa chạy trên web/SQL Server |
+| UI_LOGIN_03 | LoginTest#testLoginUnknownEmail | Email UUID mới | qa_<UUID>@example.com / Khach123! | 1. Mở login.<br>2. Nhập email chưa đăng ký và gửi form. | Hiện “Email này chưa có trong hệ thống.” | Chưa chạy trên web/SQL Server |
+| UI_REG_01 | RegisterTest#testRegisterSuccess | Email mới trong DB thử | QA Khang; 0912345678; email UUID; password=confirmPassword=Khach123! | 1. Mở /register.<br>2. Điền đủ 5 trường.<br>3. Bấm Tạo tài khoản. | Hiện “Đăng ký thành công, bạn có thể đăng nhập.” | Chưa chạy trên web/SQL Server |
+| UI_REG_02 | RegisterTest#testRegisterWeakPassword | Email mới; chuỗi đủ 8 ký tự để qua minlength ở browser | password=confirmPassword=khach123!; các trường khác chuẩn | 1. Mở register.<br>2. Nhập chuỗi thiếu chữ hoa.<br>3. Gửi form. | Hiện đầy đủ thông báo quy tắc mật khẩu của server. | Chưa chạy trên web/SQL Server |
+| UI_REG_03 | RegisterTest#testRegisterConfirmationMismatch | Email mới | password=Khach123!; confirmPassword=Khach123@ | 1. Mở register.<br>2. Điền hai mật khẩu khác nhau.<br>3. Gửi form. | Hiện “Mật khẩu nhập lại không khớp.” | Chưa chạy trên web/SQL Server |
+| UI_REG_04 | RegisterTest#testRegisterDuplicateEmail | Ca tự tạo dữ liệu trước | Cùng email UUID trong hai lần; Khach123! | 1. Đăng ký thành công.<br>2. Mở lại register.<br>3. Gửi đúng email vừa tạo. | Hiện “Email đã tồn tại.” | Chưa chạy trên web/SQL Server |
+| UI_CRUD_01 | CrudTest#testCategoryCrud | Admin có quyền; DB thử | admin@celineclosset.vn / Admin@123 theo SQL mẫu hoặc biến môi trường; tên QA_W3_<UUID> | 1. Login ADMIN.<br>2. Thêm danh mục rồi tải lại.<br>3. Sửa tên thành tên_B.<br>4. Ẩn rồi hiện.<br>5. Xóa, chấp nhận confirm.<br>6. Tải lại. | Danh mục có đúng tên và trạng thái sau từng bước; mất khỏi danh sách sau xóa/tải lại. | Chưa chạy trên web/SQL Server |
