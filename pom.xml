@@ -12,11 +12,16 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <test.excludedGroups>ui</test.excludedGroups>
+        <testng.suite>testng.xml</testng.suite>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
     </properties>
 
     <dependencies>
+        <dependency>
+            <groupId>org.testng</groupId><artifactId>testng</artifactId>
+            <version>7.10.2</version><scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>org.mockito</groupId><artifactId>mockito-core</artifactId>
             <version>5.14.2</version><scope>test</scope>
@@ -110,8 +115,19 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.2.5</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.apache.maven.surefire</groupId>
+                        <artifactId>surefire-junit-platform</artifactId><version>3.2.5</version>
+                    </dependency>
+                </dependencies>
                 <configuration>
                     <excludedGroups>${test.excludedGroups}</excludedGroups>
+                    <excludes>
+                        <exclude>**/SampleControllerTest.java</exclude>
+                        <exclude>**/ui/tests/**</exclude>
+                        <exclude>**/integration/**</exclude>
+                    </excludes>
                     <argLine>-javaagent:"${settings.localRepository}/org/mockito/mockito-core/5.14.2/mockito-core-5.14.2.jar"</argLine>
                 </configuration>
             </plugin>
@@ -120,21 +136,24 @@
     <profiles>
         <profile>
             <id>ui</id>
-            <properties>
-                <test.excludedGroups></test.excludedGroups>
-            </properties>
             <build>
                 <plugins>
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-surefire-plugin</artifactId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <version>3.2.5</version>
+                        <dependencies>
+                            <dependency>
+                                <groupId>org.apache.maven.surefire</groupId>
+                                <artifactId>surefire-testng</artifactId><version>3.2.5</version>
+                            </dependency>
+                        </dependencies>
                         <configuration>
-                            <includes>
-                                <include>**/ui/tests/LoginTest.java</include>
-                                <include>**/ui/tests/RegisterTest.java</include>
-                                <include>**/ui/tests/CrudTest.java</include>
-                            </includes>
+                            <suiteXmlFiles><suiteXmlFile>${testng.suite}</suiteXmlFile></suiteXmlFiles>
                         </configuration>
+                        <executions>
+                            <execution><goals><goal>integration-test</goal><goal>verify</goal></goals></execution>
+                        </executions>
                     </plugin>
                 </plugins>
             </build>

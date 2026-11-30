@@ -33,3 +33,12 @@ HUONG_DAN_TRIEN_KHAI_ASSIGNMENT_GITHUB.md
 03-lecture-materials/
 05-ai-prompt-library/
 SOF304*
+
+# TestNG generated reports and failure evidence
+/screenshots/
+/test-output/
+
+# Local launchers supplied only in the downloadable ZIP
+/CHAY_TUAN4.cmd
+/CHAY_TUAN4.ps1
+/BAT_DAU_TUAN4.txt

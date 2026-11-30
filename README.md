@@ -1,3 +1,5 @@
+> **Celine Closet của Nguyễn Lâm Phú Khang — Tuần 4:** [Hướng dẫn chạy Selenium/TestNG + backend](docs/TUAN4_SELENIUM_TESTNG.md) · [Test Plan](docs/TEST_PLAN.md) · [Test Cases](docs/TEST_CASES.md). Chạy JUnit: `mvn test`; chạy đầy đủ trên web đang mở: `mvn -Pui verify`.
+
 # SOF309: KIỂM THỬ NÂNG CAO CÙNG AI
 > **Master Template Assignment dành cho Sinh viên FPT Polytechnic**  
 > Giảng viên hướng dẫn: **ThS. Trần Quang Bình (binhtq7 - Thầy Mười Giáo)**  

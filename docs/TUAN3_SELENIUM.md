@@ -1,3 +1,5 @@
+> **Bản Tuần 3 lưu tham khảo.** UI đã chuyển sang TestNG ở Tuần 4; dùng [hướng dẫn hiện tại](TUAN4_SELENIUM_TESTNG.md), lệnh `mvn -Pui verify`. Các lệnh JUnit UI dưới đây thuộc phiên bản cũ.
+
 # Chạy Tuần 3 — Celine Closet
 
 ## 1. Chuẩn bị

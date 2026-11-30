@@ -1,6 +1,6 @@
 # TEST CASES — JUNIT CELINE CLOSET
 
-Nguyễn Lâm Phú Khang · TS03231 · SD21307 · Cập nhật 20/11/2026.
+Nguyễn Lâm Phú Khang · TS03231 · SD21307 · Cập nhật Tuần 4 ngày 30/11/2026; kết quả JUnit lịch sử giữ ngày chạy gốc.
 
 **79 lượt kiểm thử đã có mã**, gồm 63 lượt Auth và 16 lượt danh mục/phân quyền.
 
@@ -117,17 +117,65 @@ JUnit xác nhận logic Controller với DAO giả lập. Phần ghi SQL, render
 
 Lần kiểm tra hiện tại chạy trên Linux bằng Temurin JDK 21.0.13, Maven 3.9.9. Tổng 79 lượt đạt, 0 failures/errors/skipped. Thời điểm kết thúc 20/11/2026 15:41:35 giờ Việt Nam. Sinh viên ghi riêng kết quả lần chạy trên Eclipse/Windows.
 
-## Tuần 3 — Selenium POM, 8 ca UI
+## Tuần 4 — 32 lượt frontend/backend thật
 
-79 ca JUnit ở phần trên được giữ riêng với 8 ca UI bên dưới. UI cần Tomcat và SQL Server thử đang chạy. Mỗi ca mở Chrome mới. Trạng thái 8 ca hiện là Chưa chạy trên web/SQL Server, chờ bằng chứng máy sinh viên.
+Các ca dưới đây **chưa chạy trên Tomcat/SQL Server thật trong môi trường tạo bản này**. Thay cho phụ lục 8 ca JUnit UI Tuần 3, UI hiện chạy TestNG. Giữ 79 ca JUnit Controller phía trên để hồi quy.
 
-| ID | Lớp và phương thức | Tiền điều kiện | Dữ liệu thử cụ thể | Bước thực hiện | Kết quả mong đợi | Kết quả thực tế |
-| --- | --- | --- | --- | --- | --- | --- |
-| UI_LOGIN_01 | LoginTest#testLoginSuccess | Web đang chạy, DB thử cho phép đăng ký | Email qa_<UUID>@example.com; Khach123!; QA Khang; 0912345678 | 1. Mở đăng ký, tạo khách.<br>2. Xác nhận thông báo thành công.<br>3. Mở login, nhập đúng dữ liệu.<br>4. Bấm đăng nhập. | URL chính xác kết thúc /home. | Chưa chạy trên web/SQL Server |
-| UI_LOGIN_02 | LoginTest#testLoginWrongPassword | Khách được tạo trong cùng ca | Email ngẫu nhiên; mật khẩu đăng ký Khach123!; mật khẩu đăng nhập Khach123@ | 1. Đăng ký khách.<br>2. Mở login.<br>3. Nhập đúng email và sai mật khẩu. | Hiện “Mật khẩu không đúng hoặc tài khoản đang bị khóa.” | Chưa chạy trên web/SQL Server |
-| UI_LOGIN_03 | LoginTest#testLoginUnknownEmail | Email UUID mới | qa_<UUID>@example.com / Khach123! | 1. Mở login.<br>2. Nhập email chưa đăng ký và gửi form. | Hiện “Email này chưa có trong hệ thống.” | Chưa chạy trên web/SQL Server |
-| UI_REG_01 | RegisterTest#testRegisterSuccess | Email mới trong DB thử | QA Khang; 0912345678; email UUID; password=confirmPassword=Khach123! | 1. Mở /register.<br>2. Điền đủ 5 trường.<br>3. Bấm Tạo tài khoản. | Hiện “Đăng ký thành công, bạn có thể đăng nhập.” | Chưa chạy trên web/SQL Server |
-| UI_REG_02 | RegisterTest#testRegisterWeakPassword | Email mới; chuỗi đủ 8 ký tự để qua minlength ở browser | password=confirmPassword=khach123!; các trường khác chuẩn | 1. Mở register.<br>2. Nhập chuỗi thiếu chữ hoa.<br>3. Gửi form. | Hiện đầy đủ thông báo quy tắc mật khẩu của server. | Chưa chạy trên web/SQL Server |
-| UI_REG_03 | RegisterTest#testRegisterConfirmationMismatch | Email mới | password=Khach123!; confirmPassword=Khach123@ | 1. Mở register.<br>2. Điền hai mật khẩu khác nhau.<br>3. Gửi form. | Hiện “Mật khẩu nhập lại không khớp.” | Chưa chạy trên web/SQL Server |
-| UI_REG_04 | RegisterTest#testRegisterDuplicateEmail | Ca tự tạo dữ liệu trước | Cùng email UUID trong hai lần; Khach123! | 1. Đăng ký thành công.<br>2. Mở lại register.<br>3. Gửi đúng email vừa tạo. | Hiện “Email đã tồn tại.” | Chưa chạy trên web/SQL Server |
-| UI_CRUD_01 | CrudTest#testCategoryCrud | Admin có quyền; DB thử | admin@celineclosset.vn / Admin@123 theo SQL mẫu hoặc biến môi trường; tên QA_W3_<UUID> | 1. Login ADMIN.<br>2. Thêm danh mục rồi tải lại.<br>3. Sửa tên thành tên_B.<br>4. Ẩn rồi hiện.<br>5. Xóa, chấp nhận confirm.<br>6. Tải lại. | Danh mục có đúng tên và trạng thái sau từng bước; mất khỏi danh sách sau xóa/tải lại. | Chưa chạy trên web/SQL Server |
+Quy ước: `E` là email mới `qa_UUID@example.com` (UI) hoặc `qa_w4_UUID@example.com` (HTTP); mỗi ca sinh UUID riêng, giữ nguyên email trong các bước của ca. Dữ liệu đăng ký mặc định: hoTen=`QA Khang`, soDienThoai=`0912345678`, email=`E`, password=confirmPassword=`Abcd123!`. Với UI, mật khẩu mặc định là `Khach123!` khi ghi rõ bên dưới. Các trường không ghi đè giữ giá trị mặc định. URL nền theo `baseUrl`.
+
+Tiền điều kiện UI: Chrome, Tomcat, DB thử có dữ liệu mẫu. Tiền điều kiện backend: Tomcat và DB thử, gửi HTTP trực tiếp, không mock. Lỗi trả về phải HTTP 200 kèm thông báo đúng; thành công login/logout phải HTTP 302 với Location chính xác. Đăng ký đúng trả 200 với thông báo thành công trên form login. Chuỗi CRUD dùng cùng N=`QA_W4_UUID`, N_B=N+`_B`.
+
+### A. Frontend — 17 lượt
+
+| ID | Tình huống / phương thức | Nhóm | Dữ liệu cụ thể / tiền điều kiện riêng | Bước thực hiện | Kết quả mong đợi | Thực tế / trạng thái |
+|---|---|---|---|---|---|---|
+| W4_UI_ROLE_A | LoginTest#testDangNhapTheoVaiTro [ADMIN] | smoke | admin@celineclosset.vn / Admin@123 | Xóa cookie → /login → nhập và gửi | URL /admin/dashboard | Chưa chạy thật |
+| W4_UI_ROLE_C | LoginTest#testDangNhapTheoVaiTro [CUSTOMER] | smoke | customer@demo.vn / Customer@123 | Xóa cookie → /login → nhập và gửi | URL /home | Chưa chạy thật |
+| W4_UI_ROLE_S | LoginTest#testDangNhapTheoVaiTro [STAFF] | smoke | staff@celineclosset.vn / Staff@123 | Xóa cookie → /login → nhập và gửi | URL /admin/orders | Chưa chạy thật |
+| W4_UI_ROLE_D | LoginTest#testDangNhapTheoVaiTro [DELIVERY] | smoke | staff2@celineclosset.vn / Delivery@123 | Xóa cookie → /login → nhập và gửi | URL /admin/order-tracking | Chưa chạy thật |
+| UI_LOGIN_01 | LoginTest#testLoginSuccess | regression | E / Khach123!; họ tên QA Khang; điện thoại 0912345678 | Đăng ký → kiểm tra thành công → mở /login → nhập cùng E/Khach123! | URL /home | Chưa chạy thật |
+| UI_LOGIN_02 | LoginTest#testLoginWrongPassword | regression | Đăng ký E / Khach123!; đăng nhập E / Khach123@ | Tạo khách → mở login → nhập mật khẩu sai | Mật khẩu không đúng hoặc tài khoản đang bị khóa. | Chưa chạy thật |
+| UI_LOGIN_03 | LoginTest#testLoginUnknownEmail | regression | E mới chưa đăng ký / Khach123! | Mở login → nhập và gửi | Email này chưa có trong hệ thống. | Chưa chạy thật |
+| W4_UI_HTML | RegisterTest#testHtmlChanSoDienThoaiNgan | regression | soDienThoai=091234567 (9 số) | Mở register → nhập phone → gọi checkValidity trên chính input | false; HTML constraint nhận ra số điện thoại không hợp lệ | Chưa chạy thật |
+| UI_REG_01 | RegisterTest#testRegisterSuccess | regression | E; QA Khang; 0912345678; password=confirm=Khach123! | Mở register → điền đủ → submit | Đăng ký thành công, bạn có thể đăng nhập. | Chưa chạy thật |
+| UI_REG_02 | RegisterTest#testRegisterWeakPassword | regression | E; password=confirm=khach123!; thiếu chữ hoa | Điền form hợp lệ còn lại → submit | Thông báo quy tắc mật khẩu 8–32 ký tự, hoa/thường/số/đặc biệt | Chưa chạy thật |
+| UI_REG_03 | RegisterTest#testRegisterConfirmationMismatch | regression | E; password=Khach123!; confirm=Khach123@ | Điền form → submit | Mật khẩu nhập lại không khớp. | Chưa chạy thật |
+| UI_REG_04 | RegisterTest#testRegisterDuplicateEmail | regression | E / Khach123!; cùng email dùng 2 lần | Đăng ký thành công → mở lại register → đăng ký cùng E | Email đã tồn tại. | Chưa chạy thật |
+| W4_CRUD_01 | CrudTest#testThemDanhMuc | smoke | ADMIN; tên=N; mô tả=Danh mục Selenium tuần 4; trạng thái=1 | Đăng nhập admin → mở categories → thêm | Dòng tên N xuất hiện | Chưa chạy thật |
+| W4_CRUD_02 | CrudTest#testDocDanhMuc | smoke | Phụ thuộc testThemDanhMuc; cùng N | Tải lại categories → đọc dòng N | N vẫn có, trạng thái Hiện | Chưa chạy thật |
+| W4_CRUD_03 | CrudTest#testSuaDanhMuc | regression | Phụ thuộc testDocDanhMuc; tên=N_B; mô tả=Đã sửa bằng Selenium; trạng thái=1 | Bấm Sửa N → nhập dữ liệu mới → lưu → tải lại | Có N_B; không còn N | Chưa chạy thật |
+| W4_CRUD_04 | CrudTest#testAnHienDanhMuc | regression | Phụ thuộc testSuaDanhMuc; N_B | Bấm ẩn → assert → bấm hiện → assert | Trạng thái lần lượt Ẩn, Hiện | Chưa chạy thật |
+| W4_CRUD_05 | CrudTest#testXoaDanhMuc | regression | Phụ thuộc testAnHienDanhMuc; N_B | Bấm xóa → đồng ý confirm → tải lại | Không còn dòng N_B (xóa mềm theo dự án) | Chưa chạy thật |
+
+### B. Backend HTTP — 15 lượt
+
+POST dùng application/x-www-form-urlencoded, cookie jar mới trước mỗi ca. Các lời gọi liên tiếp trong cùng ca dùng chung cookie. Password error chính xác: `Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.`; phone error: `Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.`
+
+| ID | Phương thức / nhóm | Dữ liệu cụ thể | Bước HTTP | Kết quả mong đợi | Thực tế / trạng thái |
+|---|---|---|---|---|---|
+| W4_BE_01 | testDangKyDangNhapDangXuat / smoke | E / Abcd123!; đăng ký đủ mặc định | POST register → POST login → GET admin/categories → GET logout → GET admin/categories | Đăng ký thành công; login302 /home; khách302 /home; logout302 /home; sau logout302 /login?session=expired | Chưa chạy thật |
+| W4_BE_P01 | testMatKhauSai / regression | password=confirm=Ab1!aaa (7 ký tự); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_P02 | testMatKhauSai / regression | password=confirm=abcd123! (thiếu hoa); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_P03 | testMatKhauSai / regression | password=confirm=ABCD123! (thiếu thường); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_P04 | testMatKhauSai / regression | password=confirm=Abcdefg! (thiếu số); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_P05 | testMatKhauSai / regression | password=confirm=Abcd1234 (thiếu đặc biệt); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_P06 | testMatKhauSai / regression | password=confirm=Ab1! + 29 chữ a (33 ký tự); E mới | POST register → POST login cùng E/password | 200 thông báo quy tắc mật khẩu; login200 “Email này chưa có trong hệ thống.”; không ghi khách lỗi | Chưa chạy thật |
+| W4_BE_T01 | testSoDienThoaiSai / regression | phone=091234567; E mới; password=confirm=Abcd123! | POST register → POST login cùng E | 200 thông báo quy tắc phone; login200 “Email này chưa có trong hệ thống.” | Chưa chạy thật |
+| W4_BE_T02 | testSoDienThoaiSai / regression | phone=09123456789; E mới; password=confirm=Abcd123! | POST register → POST login cùng E | 200 thông báo quy tắc phone; login200 “Email này chưa có trong hệ thống.” | Chưa chạy thật |
+| W4_BE_T03 | testSoDienThoaiSai / regression | phone=1912345678; E mới; password=confirm=Abcd123! | POST register → POST login cùng E | 200 thông báo quy tắc phone; login200 “Email này chưa có trong hệ thống.” | Chưa chạy thật |
+| W4_BE_02 | testXacNhanMatKhauSai / regression | E; password=Abcd123!; confirm=Abcd123@ | POST register → POST login E/Abcd123! | 200 “Mật khẩu nhập lại không khớp.”; login200 email chưa có | Chưa chạy thật |
+| W4_BE_03 | testEmailTrung / regression | E; lần đầu Abcd123!; lần hai Abcd123@ | Đăng ký E → đăng ký lại cùng E/mật khẩu khác → login mật khẩu cũ | Lần hai200 “Email đã tồn tại.”; mật khẩu cũ vẫn302 /home | Chưa chạy thật |
+| W4_BE_04 | testSaiMatKhau / regression | Tạo E/Abcd123!; login E/Abcd123@ | Đăng ký → login sai → GET admin/categories | 200 “Mật khẩu không đúng hoặc tài khoản đang bị khóa.”; admin302 /login?session=expired | Chưa chạy thật |
+| W4_BE_05 | testEmailSaiDinhDang / regression | email=khongcoemail; mặc định các trường còn lại | POST register trực tiếp, không qua HTML | 200 “Email không đúng định dạng. Ví dụ: ten@gmail.com.” | Chưa chạy thật |
+| W4_BE_06 | testChuaDangNhap / smoke | Cookie jar mới, chưa đăng nhập | GET /admin/categories | 302 /login?session=expired | Chưa chạy thật |
+
+### C. Kiểm tra listener và demo
+
+| ID | Phương thức | Dữ liệu / bước | Mong đợi | Kết quả |
+|---|---|---|---|---|
+| SUP_01 | ScreenshotListenerTest#testLuuAnhKhiFailure | Mock driver trả byte PNG 1×1, gọi onTestFailure | File được tạo có byte đúng với PNG | PASS JUnit 30/11/2026 |
+| SUP_02 | ScreenshotListenerTest#testGiuLoiGoc | Mock chụp ảnh ném WebDriverException; có AssertionError gốc | Không ném lỗi mới; bổ sung suppressed vào lỗi gốc | PASS JUnit 30/11/2026 |
+| SUP_03 | ScreenshotListenerTest#testBackendKhongCoBrowser | result là lớp không có browser | Không tạo ảnh, không lỗi | PASS JUnit 30/11/2026 |
+| DEMO_01 | DemoFailureTest#testCoYFailure | Mở /login, cố ý expected /duong-dan-co-y-sai | 1 failure + PNG thật khi Chrome và web hoạt động | Chưa chạy thật; chỉ suite demo |
+
+Không coi byte ảnh mock của SUP_01 là bằng chứng chụp Chrome thật. Khi chạy nghiệm thu, cập nhật kết quả của từng invocation theo report, giữ cả SKIP nếu dependency trước lỗi. [Hướng dẫn chạy](TUAN4_SELENIUM_TESTNG.md).

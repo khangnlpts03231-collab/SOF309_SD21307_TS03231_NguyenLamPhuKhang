@@ -2,7 +2,7 @@ package com.poly.sof309.ui.tests;
 
 import java.time.Duration;
 import java.util.UUID;
-import org.junit.jupiter.api.*;
+import org.testng.annotations.*;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.*;
 
@@ -10,7 +10,7 @@ public abstract class BaseUiTest {
     protected WebDriver driver;
     protected String baseUrl;
 
-    @BeforeEach
+    @BeforeClass(alwaysRun = true)
     public void setUpBrowser() {
         baseUrl = System.getProperty("baseUrl", "http://localhost:8080/celine-closset-web")
                 .replaceAll("/+$", "");
@@ -28,11 +28,15 @@ public abstract class BaseUiTest {
         driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(30));
     }
 
-    @AfterEach
+    @AfterClass(alwaysRun = true)
     public void closeBrowser() {
         if (driver != null) {
             driver.quit();
         }
+    }
+
+    public WebDriver getDriver() {
+        return driver;
     }
 
     protected String newEmail() {

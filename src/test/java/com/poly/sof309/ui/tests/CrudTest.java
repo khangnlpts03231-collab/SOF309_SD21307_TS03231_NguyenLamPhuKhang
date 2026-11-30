@@ -1,59 +1,71 @@
 package com.poly.sof309.ui.tests;
 
 import com.poly.sof309.ui.pages.*;
-import java.util.UUID;
-import org.junit.jupiter.api.*;
-import static org.junit.jupiter.api.Assertions.*;
+import org.testng.annotations.*;
+import static org.testng.Assert.*;
 
-@Tag("ui")
 public class CrudTest extends BaseUiTest {
-    @Test
-    @DisplayName("UI_CRUD_01 - Admin thêm, đọc, sửa, ẩn, hiện và xóa danh mục thử")
-    public void testCategoryCrud() throws Exception {
-        String email = System.getenv().getOrDefault("CELINE_ADMIN_EMAIL", "admin@celineclosset.vn");
-        String password = System.getenv().getOrDefault("CELINE_ADMIN_PASSWORD", "Admin@123");
-        LoginPage loginPage = new LoginPage(driver, baseUrl);
-        loginPage.open();
-        loginPage.login(email, password);
-        loginPage.waitForPath("/admin/dashboard");
+    private CategoryPage page;
+    private final String name = "QA_W4_" + java.util.UUID.randomUUID().toString().replace("-", "");
+    private final String updatedName = name + "_B";
 
-        String name = "QA_W3_" + UUID.randomUUID().toString().replace("-", "");
-        String updatedName = name + "_B";
-        CategoryPage page = new CategoryPage(driver, baseUrl);
+    @BeforeClass(alwaysRun = true)
+    public void dangNhapAdmin() {
+        LoginPage login = new LoginPage(driver, baseUrl);
+        login.open();
+        login.login(System.getenv().getOrDefault("CELINE_ADMIN_EMAIL", "admin@celineclosset.vn"),
+                System.getenv().getOrDefault("CELINE_ADMIN_PASSWORD", "Admin@123"));
+        login.waitForPath("/admin/dashboard");
+        page = new CategoryPage(driver, baseUrl);
         page.open();
-        try {
-            page.save(name, "Danh mục Selenium tuần 3", true);
-            assertTrue(page.hasCategory(name), "Danh mục mới phải xuất hiện");
-            page.open();
-            assertEquals("Hiện", page.statusOf(name));
+    }
 
-            page.edit(name);
-            page.save(updatedName, "Đã sửa bằng Selenium", true);
-            assertTrue(page.hasCategory(updatedName), "Tên mới phải xuất hiện");
-            assertFalse(page.hasCategory(name), "Tên cũ phải được thay thế");
+    @Test(groups = {"frontend", "smoke"}, description = "W4_CRUD_01 - Thêm danh mục mới")
+    public void testThemDanhMuc() {
+        page.save(name, "Danh mục Selenium tuần 4", true);
+        assertTrue(page.hasCategory(name), "Danh mục mới phải xuất hiện");
+    }
 
-            page.toggleStatus(updatedName);
-            assertEquals("Ẩn", page.statusOf(updatedName));
-            page.toggleStatus(updatedName);
-            assertEquals("Hiện", page.statusOf(updatedName));
+    @Test(dependsOnMethods = "testThemDanhMuc", groups = {"frontend", "smoke"},
+          description = "W4_CRUD_02 - Tải lại để kiểm tra dữ liệu được lưu")
+    public void testDocDanhMuc() {
+        page.open();
+        assertTrue(page.hasCategory(name));
+        assertEquals(page.statusOf(name), "Hiện");
+    }
 
-            page.delete(updatedName);
-            page.open();
-            assertFalse(page.hasCategory(updatedName), "Danh mục đã xóa phải biến mất");
-        } catch (Exception | AssertionError error) {
-            // Dọn đúng hai tên ngẫu nhiên do ca này tạo và giữ lỗi gốc.
-            try {
-                page.open();
-                if (page.hasCategory(name)) {
-                    page.delete(name);
-                }
-                if (page.hasCategory(updatedName)) {
-                    page.delete(updatedName);
-                }
-            } catch (Exception cleanupError) {
-                error.addSuppressed(cleanupError);
-            }
-            throw error;
-        }
+    @Test(dependsOnMethods = "testDocDanhMuc", groups = {"frontend", "regression"},
+          description = "W4_CRUD_03 - Sửa tên và mô tả")
+    public void testSuaDanhMuc() {
+        page.edit(name);
+        page.save(updatedName, "Đã sửa bằng Selenium", true);
+        page.open();
+        assertTrue(page.hasCategory(updatedName));
+        assertFalse(page.hasCategory(name));
+    }
+
+    @Test(dependsOnMethods = "testSuaDanhMuc", groups = {"frontend", "regression"},
+          description = "W4_CRUD_04 - Ẩn rồi hiện danh mục")
+    public void testAnHienDanhMuc() {
+        page.toggleStatus(updatedName);
+        assertEquals(page.statusOf(updatedName), "Ẩn");
+        page.toggleStatus(updatedName);
+        assertEquals(page.statusOf(updatedName), "Hiện");
+    }
+
+    @Test(dependsOnMethods = "testAnHienDanhMuc", groups = {"frontend", "regression"},
+          description = "W4_CRUD_05 - Xóa danh mục do test tạo")
+    public void testXoaDanhMuc() {
+        page.delete(updatedName);
+        page.open();
+        assertFalse(page.hasCategory(updatedName));
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void donDanhMucThu() {
+        if (page == null || driver == null) return;
+        page.open();
+        if (page.hasCategory(name)) page.delete(name);
+        if (page.hasCategory(updatedName)) page.delete(updatedName);
     }
 }
