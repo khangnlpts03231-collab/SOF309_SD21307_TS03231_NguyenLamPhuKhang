@@ -1,64 +1,47 @@
-# Chạy Tuần 4 — frontend và backend Celine Closet
+# Chạy và trình bày Celine Closet — Tuần 4
 
-## 1. Mở dự án
+## 1. Mở web
 
-1. Giải nén ZIP. Trong Eclipse chọn File → Import → Maven → Existing Maven Projects, chọn thư mục có pom.xml.
-2. Chọn JDK 21 trong Window → Preferences → Java → Installed JREs. Chuột phải project → Maven → Update Project → OK.
-3. Cấu hình SQL Server như dự án đang chạy. Giữ DB hiện có; script khởi tạo có lệnh xóa DB.
-4. Trong Servers, chỉ giữ **một bản Celine** ở Tomcat để tránh Multiple Contexts. Run on Server, mở http://localhost:8080/celine-closset-web/login.
-5. Có Chrome và Internet cho lần tải thư viện/ChromeDriver đầu tiên. Không cần tự tải ChromeDriver khi Selenium Manager hoạt động.
+1. Giải nén ZIP; Eclipse → File → Import → Maven → Existing Maven Projects → chọn thư mục có pom.xml.
+2. Chọn JDK 21 trong Installed JREs, chuột phải project → Maven → Update Project.
+3. Dùng DB `CelineClossetDB` của dự án. Kiểm tra cấu hình kết nối trong source; không chạy lại script xóa/khởi tạo DB đang dùng.
+4. Dùng tài khoản mẫu trong TEST_PLAN.md; có thể chỉnh biến môi trường admin theo DB nhóm.
+5. Thêm **một bản** project vào Tomcat để tránh Multiple Contexts. Mở được http://localhost:8080/celine-closset-web/login.
+6. Có Chrome; lần đầu cần Internet tải thư viện/driver.
 
-## 2. Chạy bằng Eclipse, không cần cài thêm plugin TestNG
+## 2. Chạy nhanh bằng CMD
 
-Chuột phải project → Run As → Maven build…
+Nhấp CHAY_TUAN4.cmd, chọn 1 chạy tất cả; 2 chỉ frontend; 3 chỉ HTTP backend; 4 chỉ JUnit; 5 demo đỏ; 6 smoke. Các lựa chọn 1/2/3/5/6 đều chạy JUnit trước. Nhập URL thực tế nếu context trong Eclipse khác. CMD không đăng GitHub. Maven chưa có thì script tải Maven chính thức và kiểm SHA512. Launcher Windows được soạn cho PowerShell 5.1; môi trường kiểm chứng bản này là Linux nên cần chạy launcher tại máy Windows của bạn.
 
-- Goals: `-Pui verify -DbaseUrl=http://localhost:8080/celine-closset-web`
-- Tab JRE: chọn JDK 21.
-- Run. Xem Console và giữ Tomcat đang chạy. Chrome sẽ tự nhập/bấm; không thao tác vào Chrome khi test đang chạy.
+## 3. Chạy bằng Eclipse
 
-Console phải có JUnit **82 lượt** và TestNG **32 lượt** khi chạy đủ và không có lỗi setup. Maven runner không hiện thanh xanh trong tab JUnit; đọc Console và báo cáo.
+Chuột phải project → Run As → Maven build… → tab JRE chọn JDK 21.
 
-Nếu đã cài plugin TestNG cho Eclipse: chuột phải `testng.xml` → Run As → TestNG Suite. Cách này chỉ chạy 32 lượt TestNG; JUnit chạy riêng. Đổi URL bằng VM arguments `-DbaseUrl=...` khi dùng runner TestNG.
-
-## 3. Chạy từng phần
-
-```sh
-mvn test
-mvn -Pui verify -Dtestng.suite=testng-frontend.xml
-mvn -Pui verify -Dtestng.suite=testng-backend.xml
-mvn -Pui verify -Dtestng.suite=testng-smoke.xml
-```
-
-Mỗi lệnh profile ui ở trên chạy unit trước rồi chạy suite được chọn. BackendHttpTest dùng HTTP thật, không cần Chrome, nhưng vẫn cần Tomcat và SQL Server. Các kiểm tra Controller dùng Mockito nằm ở src/test/java/vn/celineclosset/controller, chạy độc lập với DB.
-
-Trong ZIP còn có `CHAY_TUAN4.cmd` và `CHAY_TUAN4.ps1`: chạy CMD để chọn phần cần test. CMD không đăng GitHub và không chạy SQL khởi tạo. Nếu Maven chưa có, script tải Maven chính thức vào LOCALAPPDATA; cần Internet. Chọn JDK 21 đã cài nếu script hỏi đường dẫn. Có thể dùng Maven build trong Eclipse khi không muốn dùng CMD.
-
-## 4. Mở file nào để giải thích cho thầy
-
-| File | Giải thích |
+| Muốn chạy | Goals |
 |---|---|
-| LoginTest.java | DataProvider 4 tài khoản, gọi LoginPage, assert URL đúng vai trò; ca sai mật khẩu/email riêng |
-| RegisterTest.java | Đăng ký đúng, thiếu chữ hoa, xác nhận sai, email trùng; checkValidity ở frontend |
-| CrudTest.java | dependsOnMethods bảo đảm thêm thành công rồi mới sửa/xóa; AfterClass dọn danh mục thử |
-| BackendHttpTest.java | POST trực tiếp vượt qua HTML; assert HTTP/message và không tạo tài khoản lỗi; giữ cookie khi đăng nhập |
-| ScreenshotListener.java | onTestFailure chụp Chrome vào screenshots; giữ lỗi gốc nếu việc chụp ảnh cũng lỗi |
-| testng.xml | Ghép listener và 4 lớp, chạy tuần tự |
+| JUnit | `test` |
+| JUnit + frontend Selenium | `-Pui verify -Dtestng.suite=testng-frontend.xml` |
+| JUnit + HTTP backend | `-Pui verify -Dtestng.suite=testng-backend.xml` |
+| Toàn bộ | `-Pui verify` |
 
-Bảng dữ liệu/expected/phương thức đầy đủ ở TEST_CASES.md. Tài khoản mẫu ở TEST_PLAN.md. Có 32 lượt vì DataProvider nhân một phương thức thành nhiều bộ dữ liệu.
+Thêm `-DbaseUrl=http://localhost:8080/celine-closset-web`. Dùng `-DstepDelayMs=300` để dễ quan sát; Chrome mở lớn và tắt hộp thoại password manager trong profile thử. Không cần cài plugin TestNG nếu chạy Maven. Nếu có plugin, chuột phải testng.xml → Run As → TestNG Suite, chỉ chạy TestNG.
 
-## 5. Trình diễn test đỏ có chủ đích
+## 4. Đọc kết quả ở đâu
 
-Khi web đã mở:
+- Console: phần Surefire có **82 JUnit**; phần Failsafe dùng TestNG có **32 lượt** khi chạy đầy đủ.
+- JUnit: target/surefire-reports/*.txt hoặc TEST-*.xml.
+- TestNG: target/failsafe-reports/index.html hoặc emailable-report.html; testng-results.xml.
+- Ảnh UI lỗi: screenshots/*.png. PASS hết thì không có ảnh lỗi mới là bình thường.
+- Chạy Maven không nhất thiết hiện thanh xanh trong tab JUnit của Eclipse.
 
-```sh
-mvn -Pui verify -Dtestng.suite=testng-demo-fail.xml
-```
+Dữ liệu sai được chặn đúng → PASS. Kết quả thực tế khác expected → failure. Lỗi setup/driver/DB cần đọc trace. SKIP do dependency không phải PASS. Dòng camera giả lập trong SUP_02 là kiểm tra listener, không phải Chrome bị lỗi thật.
 
-DemoFailureTest mở /login nhưng cố ý mong URL /duong-dan-co-y-sai. Mong đợi: **1 failure**, BUILD FAILURE và một PNG trong screenshots/. Đây là ví dụ assertion sai, không chứng minh web có bug. Suite nghiệm thu testng.xml không chứa demo. Nếu Chrome/Tomcat chưa chạy được thì sửa môi trường trước, vì lỗi setup không phải failure assertion cần trình diễn.
+## 5. Trình diễn test đỏ
 
-## 6. Sau khi chạy
+Goals `-Pui verify -Dtestng.suite=testng-demo-fail.xml`. Demo mở /login nhưng expected cố ý là /duong-dan-co-y-sai. Mong đợi 1 failure, BUILD FAILURE và ảnh Chrome thật. Nếu lỗi setup, sửa môi trường trước. Đây là demo assertion, không phải bằng chứng web có bug.
 
-1. Mở target/failsafe-reports/index.html hoặc emailable-report.html và XML tương ứng; unit ở target/surefire-reports.
-2. Nếu fail, xem stack trace, ảnh screenshots/ (UI), dữ liệu và expected. Nếu SKIP do dependency, sửa ca gốc trước.
-3. Ghi Actual/Status và link report vào TEST_CASES.md, ghi lỗi nếu có, retest.
-4. Chỉ nộp kết quả PASS khi đã chạy thật. Dry-run chỉ kiểm tra phát hiện test/cấu hình, không nghiệm thu chức năng.
+## 6. Đăng GitHub khi cần
+
+DANG_GITHUB.cmd là script riêng: chọn đúng thành viên, đăng nhập GitHub qua Git for Windows nếu được hỏi. Script clone repo mới, chép source/tài liệu/SQL và commit/push thường. Không force push; không đăng CMD/PS1, target, screenshots, test-output. CHAY_TUAN4.cmd chỉ chạy test.
+
+Xem docs/THANH_VIEN_VA_REPO.md để chọn đúng repo. Sau chạy thật, điền Actual/Status và nộp link commit cùng báo cáo/ảnh theo yêu cầu thầy.

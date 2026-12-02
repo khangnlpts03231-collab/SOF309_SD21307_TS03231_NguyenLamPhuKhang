@@ -1,84 +1,79 @@
-# KẾ HOẠCH KIỂM THỬ CELINE CLOSET — TUẦN 4
+# TEST PLAN — CELINE CLOSET — TUẦN 4
 
-Nguyễn Lâm Phú Khang · TS03231 · SD21307 · Cập nhật 30/11/2026.
+Nhóm Khang – Huyền – Khải · Cập nhật 02/12/2026. Mốc Tuần 4 của thầy: 23–29/11/2026; đây là bản bổ sung ngày 02/12, không ghi lùi ngày thực hiện.
 
 ## 1. Mục tiêu và phạm vi
 
-Kiểm tra frontend bằng Selenium + TestNG, kiểm tra backend bằng JUnit Controller và HTTP gửi tới Tomcat thật. Đối chiếu với [lộ trình của thầy](https://github.com/tqbinh1268/SOF309-Kiem-Thu-Nang-Cao-Cung-AI/blob/main/docs/HUONG_DAN_CHI_TIET_6_TUAN.md): Tuần 4 yêu cầu DataProvider, groups, dependsOnMethods, listener chụp ảnh và testng.xml.
-
-| Tầng | Công cụ và số lượt | Nội dung xác nhận | Giới hạn |
+| Tầng | Công cụ | Số lượt | Nội dung xác nhận |
 |---|---|---|---|
-| Backend — unit | 79 JUnit Controller | Đăng ký, đăng nhập, session, phân quyền, CRUD danh mục; dữ liệu và lỗi ở biên | DAO được mock; chưa chứng minh SQL và JSP chạy thật |
-| Frontend — UI | 17 TestNG + Selenium | Form đăng ký/đăng nhập, HTML constraint, 4 vai trò, thêm/đọc/sửa/ẩn/hiện/xóa danh mục | Cần Chrome, Tomcat, SQL Server và tài khoản mẫu |
-| Backend — tích hợp HTTP | 15 TestNG + Java HttpClient | Gửi POST trực tiếp; server từ chối dữ liệu sai, không ghi tài khoản lỗi; lưu tài khoản đúng rồi đăng nhập, cookie/session, quyền admin, logout | Không dùng Mockito. Kiểm tra lưu dữ liệu gián tiếp qua đăng nhập; chưa có assertion SQL trực tiếp |
-| Hạ tầng test | 3 JUnit listener | Lưu đúng byte ảnh do driver trả, không che lỗi gốc, không chụp ảnh HTTP | WebDriver được mock; chưa thay thế ảnh Chrome thật |
+| Backend unit | JUnit 5 + Mockito | 79 | Controller đăng ký, đăng nhập, phân quyền, CRUD danh mục sản phẩm; DAO giả lập |
+| Hỗ trợ framework | JUnit | 3 | Lưu ảnh, giữ lỗi gốc, bỏ qua ảnh khi không có browser; WebDriver mock |
+| Frontend thật | Selenium + TestNG | 17 | Đăng nhập nhiều bộ dữ liệu, đăng ký, HTML validation, thêm/đọc/sửa/xóa danh mục sản phẩm |
+| Backend tích hợp thật | HTTP + TestNG | 15 | HTTP request không qua form, dữ liệu lưu rồi đăng nhập, lỗi đầu vào và quyền admin |
 
-Tổng: **79 ca nghiệp vụ unit + 3 ca hỗ trợ đã chạy; 32 lượt tích hợp cần chạy với web thật**. Không cộng demo failure vào số ca nghiệm thu. Chưa bao phủ toàn bộ tính năng mua hàng, thanh toán, giao hàng và toàn bộ CSS/responsive.
+Unit không chứng minh SQL thực thi đúng. HTTP kiểm tra lưu dữ liệu gián tiếp qua đăng nhập, chưa truy vấn SQL trực tiếp. Phạm vi này chưa bao phủ toàn bộ chức năng website, mọi màn hình/CSS, hiệu năng hoặc mọi đường tấn công bảo mật.
 
-## 2. Kế hoạch thực hiện cá nhân
+## 2. Bảng kế hoạch thực hiện
 
-| Nhân lực | Thời hạn | Ngày bắt đầu | Ngày bàn giao | Phương thức | Phạm vi và nhiệm vụ |
+| Nhân lực | Thời hạn | Ngày bắt đầu | Ngày bàn giao | Phương thức | Phạm vi và công việc |
 |---|---|---|---|---|---|
-| Nguyễn Lâm Phú Khang | 1 buổi | 30/11/2026 | 30/11/2026 | Đọc source và đặc tả | Đối chiếu URL, field JSP, thông báo, tài khoản mẫu và quy tắc server |
-| Nguyễn Lâm Phú Khang | 1 buổi | 30/11/2026 | 30/11/2026 | Selenium + TestNG | Chuyển UI sang TestNG, 4 bộ dữ liệu vai trò; smoke/regression và CRUD phụ thuộc |
-| Nguyễn Lâm Phú Khang | 1 buổi | 30/11/2026 | 30/11/2026 | HTTP + TestNG | Thêm 15 lượt kiểm tra server, validation, lưu tài khoản và session |
-| Nguyễn Lâm Phú Khang | 1 buổi | 30/11/2026 | 30/11/2026 | JUnit + Maven | Chạy 79 ca Controller và 3 ca listener; biên dịch, đóng gói WAR |
-| Nguyễn Lâm Phú Khang | 1 buổi trên máy cá nhân | Sau khi mở web | Khi hoàn thành lần chạy thật | Chrome / SQL Server / Tomcat | Chạy 32 lượt, giữ report XML/HTML, ảnh lỗi nếu có; cập nhật Actual/Status trong TEST_CASES |
-| Nguyễn Lâm Phú Khang | Sau retest | Khi phát hiện lỗi | Trước nộp bổ sung | GitHub | Ghi lỗi, sửa đúng nguyên nhân, chạy lại ca liên quan; nộp link commit |
-
-Mốc Tuần 4 của thầy: 23–29/11/2026. Bản này được bổ sung ngày 30/11; không ghi lùi ngày thực hiện.
+| Nhóm Khang – Huyền – Khải | 1 buổi | 02/12/2026 | 02/12/2026 | Đọc source/JSP/SQL | Xác định đúng URL, tên field, rule và dữ liệu thử của dự án |
+| Nhóm Khang – Huyền – Khải | 1 buổi | 02/12/2026 | 02/12/2026 | JUnit + Mockito | Hồi quy 79 ca Controller, thêm 3 ca listener, định dạng code dễ trình bày |
+| Nhóm Khang – Huyền – Khải | 1 buổi | 02/12/2026 | 02/12/2026 | Selenium + TestNG | DataProvider, groups smoke/regression, CRUD với dependsOnMethods, ảnh lỗi |
+| Nhóm Khang – Huyền – Khải | 1 buổi | 02/12/2026 | 02/12/2026 | HTTP + TestNG | Kiểm tra server bằng POST/GET thật; assertion status/message/redirect |
+| Nhóm Khang – Huyền – Khải | Khi máy có web | Sau khi Tomcat/DB mở | Sau lần chạy thật | Chrome + DB thử | Chạy đủ 32 lượt web, giữ report/ảnh, cập nhật Actual/Status |
+| Nhóm Khang – Huyền – Khải | Sau khi có lỗi | Khi lỗi xuất hiện | Trước nộp | Retest + báo cáo | Phân biệt lỗi sản phẩm, dữ liệu và môi trường; sửa đúng nguyên nhân, giữ minh chứng |
 
 ## 3. Môi trường và dữ liệu
 
-- JDK 21 có java và javac, Maven 3.9.x; compiler release 17; Eclipse, Tomcat 11, SQL Server với CelineClossetDB.
-- Chrome, Selenium 4.20.0, TestNG 7.10.2, JUnit 5.10.2, Mockito 5.14.2.
-- URL mặc định: http://localhost:8080/celine-closset-web. Truyền `-DbaseUrl=...` nếu Eclipse đặt context khác.
-- Kiểm tra kết nối trong src/main/resources/META-INF/persistence.xml. Dùng DB thử có dữ liệu mẫu; không chạy lại SQL khởi tạo trên DB đang dùng vì script xóa và tạo lại DB.
+- JDK 21, Maven 3.9.9, Tomcat 11, SQL Server thử với database `CelineClossetDB`.
+- JUnit 5.10.2, Mockito 5.14.2, TestNG 7.10.2, Selenium **4.54.0** (Maven Central có bộ DevTools v158), Chrome. Compiler theo pom.xml của dự án.
+- URL: `http://localhost:8080/celine-closset-web`. Maven tự tải thư viện và Selenium Manager hỗ trợ driver; không cần cài Selenium riêng.
+- Chrome mở lớn; tắt lưu mật khẩu và cảnh báo password manager trong profile test. `-Dheadless=true` để chạy ẩn; `-DstepDelayMs=300` để quan sát thao tác chậm hơn.
+- Thông số DB giữ theo project. Không dùng script khởi tạo để xóa DB đang có dữ liệu.
 
-| Vai trò | Email mẫu | Mật khẩu mẫu | Trang sau đăng nhập |
-|---|---|---|---|
-| ADMIN | admin@celineclosset.vn | Admin@123 | /admin/dashboard |
-| CUSTOMER | customer@demo.vn | Customer@123 | /home |
-| STAFF | staff@celineclosset.vn | Staff@123 | /admin/orders |
-| DELIVERY | staff2@celineclosset.vn | Delivery@123 | /admin/order-tracking |
-
-Đây là tài khoản thử từ SQL của dự án. Nếu ADMIN đã đổi, cấu hình CELINE_ADMIN_EMAIL/CELINE_ADMIN_PASSWORD trong Run Configurations > Environment. Các vai trò khác sửa dữ liệu tại LoginTest#taiKhoan cho khớp DB thử. Không khóa tài khoản mẫu trong lúc test; ca tài khoản khóa hiện chỉ được mô phỏng trong JUnit, chưa có fixture khóa thật cho Selenium.
-
-Email test dùng UUID, tránh trùng giữa các lần chạy. Chạy đủ suite tạo tối đa 7 khách QA mới (4 từ UI, 3 từ HTTP). Khách QA giữ lại để đối chiếu và dọn qua quản trị khi cần. CRUD chỉ thao tác danh mục QA_W4_UUID do chính lượt đó tạo; xóa mềm trong luồng và thử dọn ở AfterClass. Nếu web hỏng lúc dọn, bản ghi thử có thể còn lại.
-
-## 4. Cách chạy và phân nhóm
-
-| Lệnh Maven | Mục đích | Số lượt dự kiến |
+| Vai trò | Email | Mật khẩu mẫu |
 |---|---|---|
-| `mvn test` | JUnit; không cần mở web | 82 = 79 Controller + 3 listener |
-| `mvn -Pui verify` | JUnit + toàn bộ frontend/backend thật | 82 JUnit + 32 TestNG |
-| `mvn -Pui verify -Dtestng.suite=testng-frontend.xml` | JUnit + frontend | 82 + 17 |
-| `mvn -Pui verify -Dtestng.suite=testng-backend.xml` | JUnit + HTTP backend; không mở Chrome | 82 + 15 |
-| `mvn -Pui verify -Dtestng.suite=testng-smoke.xml` | Nhóm smoke | 82 + 8 |
-| `mvn -Pui verify -Dtestng.suite=testng-demo-fail.xml` | Trình diễn test đỏ và ảnh lỗi | 82 + 1 demo cố ý fail |
+| ADMIN | admin@celineclosset.vn | Admin@123 |
+| CUSTOMER | customer@demo.vn | Customer@123 |
+| STAFF | staff@celineclosset.vn | Staff@123 |
+| DELIVERY | staff2@celineclosset.vn | Delivery@123 |
 
-Thêm `-DbaseUrl=http://localhost:8080/celine-closset-web` và tùy chọn `-Dheadless=true`. Không dùng `-DskipTests` khi nghiệm thu. Maven Surefire chạy JUnit, Failsafe chạy TestNG; cấu hình tách provider để tránh TestNG bị bỏ qua khi cùng có JUnit. SampleControllerTest trong mẫu thầy được giữ làm tham khảo và loại khỏi lần chạy nghiệp vụ.
+Đây là dữ liệu từ SQL dự án. Có thể đặt CELINE_ADMIN_EMAIL/CELINE_ADMIN_PASSWORD nếu admin đã đổi. Dữ liệu vai trò còn lại ở LoginTest#taiKhoan. Ca tài khoản khóa thật hiện chưa có trong Selenium Celine, chỉ có nhánh mô phỏng ở JUnit.
 
-Nhóm smoke: đăng nhập 4 vai trò, thêm/đọc danh mục, HTTP đăng ký→đăng nhập→đăng xuất, khách chưa đăng nhập bị chặn. Regression: lỗi form, HTTP dữ liệu sai, sửa/ẩn/hiện/xóa danh mục. Chuỗi CRUD: thêm → đọc → sửa → ẩn/hiện → xóa. Nếu ca trước fail, ca phụ thuộc SKIP; SKIP không phải PASS. Các lớp chạy tuần tự, mỗi lớp UI giữ 1 Chrome; LoginTest xóa cookie trước từng lần đăng nhập.
+Đăng ký sinh email/username/phone mới, giữ khách QA để đối chiếu; không tự xóa khách hoặc dữ liệu nhóm. CRUD chỉ dọn N/N_B do lượt đó tạo, dùng AfterClass(alwaysRun=true). Nếu web hỏng lúc dọn có thể còn bản ghi QA. Kiểm tra lại DB thử sau lần chạy.
 
-## 5. Tiêu chí nghiệm thu
+## 4. Cách thực thi
+
+| Lệnh | Phạm vi |
+|---|---|
+| `mvn test` | 82 JUnit; không cần web |
+| `mvn -Pui verify` | 82 JUnit + 32 lượt TestNG (frontend và HTTP) |
+| `mvn -Pui verify -Dtestng.suite=testng-frontend.xml` | 82 JUnit + 17 lượt frontend |
+| `mvn -Pui verify -Dtestng.suite=testng-backend.xml` | 82 JUnit + 15 lượt HTTP |
+| `mvn -Pui verify -Dtestng.suite=testng-smoke.xml` | JUnit + nhóm smoke TestNG |
+| `mvn -Pui verify -Dtestng.suite=testng-demo-fail.xml` | JUnit + 1 ca cố ý failure để trình diễn ảnh lỗi |
+
+Thêm `-DbaseUrl=URL_THỰC_TẾ`. Không chạy cờ skipTests hoặc dryrun khi nghiệm thu. Surefire dùng JUnit provider; Failsafe dùng TestNG provider. SampleControllerTest của template được giữ tham khảo và loại khỏi số nghiệp vụ.
+
+Từng lớp UI dùng một Chrome. Login xóa cookie giữa các bộ dữ liệu. Suite chạy tuần tự. Luồng CRUD thêm → đọc → sửa → xóa; Celine còn kiểm tra ẩn/hiện. Nếu ca trước fail, ca sau SKIP theo dependency. Demo không nằm trong suite chính.
+
+## 5. Tiêu chí vào, dừng và kết thúc
 
 | Mốc | Điều kiện |
 |---|---|
-| Entry | Mở /login được; SQL Server thử kết nối tốt; 4 tài khoản mẫu hợp lệ; JDK 21, Maven và Chrome sẵn sàng |
-| Tạm dừng | Web/DB không chạy, sai context, ChromeDriver không khởi động hoặc sai fixture; giữ log, sửa môi trường rồi chạy lại |
-| Exit unit | 82 lượt, failures=errors=skipped=0 |
-| Exit tích hợp | 32 lượt thực sự chạy trên Celine; failures=errors=skipped=0; kiểm tra đủ dữ liệu và phụ thuộc |
-| Listener | Khi UI fail, ảnh PNG thật nằm trong screenshots/; backend không có Chrome nên giữ stack trace HTTP trong report |
-| Minh chứng | target/surefire-reports, target/failsafe-reports/index.html hoặc emailable-report.html, XML và screenshots khi có lỗi |
-| Demo đỏ | Expected cố ý sai trong suite demo; report và ảnh được ghi nhãn demo, không báo thành bug website |
+| Entry | /login mở được; DB thử đúng schema; fixture đúng; có JDK 21, Chrome, Internet lần đầu |
+| Tạm dừng | Sai URL/context, DB không kết nối, tài khoản fixture sai, browser/driver không mở; giữ log và sửa môi trường |
+| Exit unit | 82 lượt thực thi; 0 failures/errors/skipped |
+| Exit web | 32 lượt thực thi trên đúng web; 0 failures/errors/skipped; cập nhật bảng Actual/Status |
+| Listener | UI failure có ảnh PNG thật trong screenshots/ khi driver còn hoạt động; HTTP failure có trace/report |
+| Minh chứng | JUnit: target/surefire-reports; TestNG: target/failsafe-reports; ảnh Chrome khi lỗi; commit đang trình bày |
+| Demo | 1 assertion cố ý sai → failure; ảnh và report ghi nhãn demo, không báo thành bug website |
 
-Dữ liệu sai bị từ chối đúng yêu cầu là **test PASS**. Assertion khác mong đợi là failure; lỗi driver/config/server cần đọc trace để phân biệt lỗi môi trường và lỗi sản phẩm. Không sửa expected chỉ để làm xanh.
+## 6. Kết quả và quản lý lỗi
 
-## 6. Trạng thái và quản lý lỗi
+Đã biên dịch và chạy 82 JUnit; chi tiết ở [KET_QUA.md](minh-chung-tuan4/KET_QUA.md). Dry-run chỉ kiểm tra provider, DataProvider và cấu hình suite; kết quả xanh của dry-run không phải PASS chức năng. Cần chạy web thật trên máy nhóm/bạn.
 
-Kết quả kiểm chứng nằm trong [minh-chung-tuan4/KET_QUA.md](minh-chung-tuan4/KET_QUA.md). 32 lượt web thật đang chờ môi trường của sinh viên; không dùng kết quả dry-run làm kết quả nghiệm thu.
-
-| ID lỗi | Test ID / phương thức | Dữ liệu | Mong đợi | Thực tế | Mức độ | Retest | Bằng chứng |
+| Bug ID | Test ID / method | Dữ liệu và bước tái hiện | Mong đợi | Thực tế | Mức độ | Retest | Bằng chứng |
 |---|---|---|---|---|---|---|---|
-| Ghi khi phát hiện | Theo bảng TEST_CASES | Giữ đúng dữ liệu đã chạy | Theo đặc tả | Response/URL/trace | Theo ảnh hưởng | Chưa chạy / đạt / chưa đạt | Report + ảnh nếu UI |
+| Điền khi phát hiện | Theo TEST_CASES | Chép dữ liệu cụ thể của invocation | Theo đặc tả | URL/response/trace | Theo ảnh hưởng | Chưa chạy / đạt / chưa đạt | Report + ảnh nếu UI |

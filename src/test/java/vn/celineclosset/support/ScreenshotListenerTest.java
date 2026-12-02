@@ -1,15 +1,18 @@
 package vn.celineclosset.support;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 import com.poly.sof309.ui.listeners.ScreenshotListener;
 import com.poly.sof309.ui.tests.BaseUiTest;
-import java.nio.file.*;
+
 import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.io.TempDir;
 import org.openqa.selenium.*;
 import org.testng.ITestNGMethod;
 import org.testng.ITestResult;
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
+
+import java.nio.file.*;
 
 /** Test riêng cơ chế lưu ảnh; không thay thế việc chạy Chrome trên web thật. */
 public class ScreenshotListenerTest {
@@ -17,8 +20,10 @@ public class ScreenshotListenerTest {
     private String oldFolder;
     private ITestResult result;
     private WebDriver driver;
-    private final byte[] png = java.util.Base64.getDecoder().decode(
-        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a5i8AAAAASUVORK5CYII=");
+    private final byte[] png =
+            java.util.Base64.getDecoder()
+                    .decode(
+                            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+a5i8AAAAASUVORK5CYII=");
 
     @BeforeEach
     public void setUp() {
@@ -57,7 +62,9 @@ public class ScreenshotListenerTest {
         AssertionError original = new AssertionError("Kết quả không khớp");
         when(result.getThrowable()).thenReturn(original);
         when(((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES))
-                .thenThrow(new WebDriverException("Camera test không hoạt động"));
+                .thenThrow(
+                        new WebDriverException(
+                                "SUP_02: lỗi camera được mô phỏng để kiểm tra giữ lỗi gốc"));
         assertDoesNotThrow(() -> new ScreenshotListener().onTestFailure(result));
         assertEquals(1, original.getSuppressed().length);
     }
@@ -67,6 +74,8 @@ public class ScreenshotListenerTest {
     public void testBackendKhongCoBrowser() throws Exception {
         when(result.getInstance()).thenReturn(new Object());
         new ScreenshotListener().onTestFailure(result);
-        try (var files = Files.list(folder)) { assertEquals(0, files.count()); }
+        try (var files = Files.list(folder)) {
+            assertEquals(0, files.count());
+        }
     }
 }

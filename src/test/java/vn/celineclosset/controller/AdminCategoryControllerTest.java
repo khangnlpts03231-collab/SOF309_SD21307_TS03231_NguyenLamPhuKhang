@@ -1,28 +1,27 @@
 package vn.celineclosset.controller;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.MockedConstruction;
+
 import vn.celineclosset.dao.AccountDAO;
-import vn.celineclosset.util.PasswordUtil;
-import java.sql.SQLException;
-import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
-
 import vn.celineclosset.dao.CategoryDAO;
+
+import java.sql.SQLException;
 import java.util.List;
+import java.util.Map;
 
 @DisplayName("Celine Closet - Danh mục và phân quyền")
 @Timeout(10)
@@ -41,8 +40,7 @@ public class AdminCategoryControllerTest {
         private String page;
 
         @Override
-        protected void view(HttpServletRequest request,
-                            HttpServletResponse response, String jsp) {
+        protected void view(HttpServletRequest request, HttpServletResponse response, String jsp) {
             page = jsp;
         }
     }
@@ -132,12 +130,12 @@ public class AdminCategoryControllerTest {
     @DisplayName("TC_JU_055 - Thêm danh mục mới")
     public void testDanhMuc_addOrUpdateDelegatesExactForm_055() throws Exception {
         // 1. Chuẩn bị form danh mục
-        Map<String, String[]> form = Map.of(
-                "maDM", new String[]{""},
-                "tenDM", new String[]{"QA-Khang"},
-                "moTa", new String[]{"Test"},
-                "trangThai", new String[]{"1"}
-        );
+        Map<String, String[]> form =
+                Map.of(
+                        "maDM", new String[] {""},
+                        "tenDM", new String[] {"QA-Khang"},
+                        "moTa", new String[] {"Test"},
+                        "trangThai", new String[] {"1"});
         when(request.getParameterMap()).thenReturn(form);
 
         // 2. Lưu form
@@ -153,12 +151,12 @@ public class AdminCategoryControllerTest {
     @DisplayName("TC_JU_056 - Lưu sửa danh mục mã 7")
     public void testDanhMuc_addOrUpdateDelegatesExactForm_056() throws Exception {
         // 1. Chuẩn bị form danh mục
-        Map<String, String[]> form = Map.of(
-                "maDM", new String[]{"7"},
-                "tenDM", new String[]{"QA-Khang"},
-                "moTa", new String[]{"Test"},
-                "trangThai", new String[]{"1"}
-        );
+        Map<String, String[]> form =
+                Map.of(
+                        "maDM", new String[] {"7"},
+                        "tenDM", new String[] {"QA-Khang"},
+                        "moTa", new String[] {"Test"},
+                        "trangThai", new String[] {"1"});
         when(request.getParameterMap()).thenReturn(form);
 
         // 2. Lưu form
@@ -281,11 +279,12 @@ public class AdminCategoryControllerTest {
         when(request.getParameter("id")).thenReturn("abc");
 
         // 2. Gọi Controller và bắt ngoại lệ
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doPost(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doPost(request, response));
 
         // 3. Kiểm tra nguyên nhân và DAO
-        assertInstanceOf(NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
+        assertInstanceOf(
+                NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
         verifyNoInteractions(categoryDAO);
     }
 
@@ -298,11 +297,12 @@ public class AdminCategoryControllerTest {
         when(request.getParameter("id")).thenReturn("");
 
         // 2. Gọi Controller và bắt ngoại lệ
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doPost(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doPost(request, response));
 
         // 3. Kiểm tra nguyên nhân và DAO
-        assertInstanceOf(NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
+        assertInstanceOf(
+                NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
         verifyNoInteractions(categoryDAO);
     }
 
@@ -315,11 +315,12 @@ public class AdminCategoryControllerTest {
         when(request.getParameter("id")).thenReturn("1.5");
 
         // 2. Gọi Controller và bắt ngoại lệ
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doPost(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doPost(request, response));
 
         // 3. Kiểm tra nguyên nhân và DAO
-        assertInstanceOf(NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
+        assertInstanceOf(
+                NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
         verifyNoInteractions(categoryDAO);
     }
 
@@ -332,11 +333,12 @@ public class AdminCategoryControllerTest {
         when(request.getParameter("id")).thenReturn("999999999999999");
 
         // 2. Gọi Controller và bắt ngoại lệ
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doPost(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doPost(request, response));
 
         // 3. Kiểm tra nguyên nhân và DAO
-        assertInstanceOf(NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
+        assertInstanceOf(
+                NumberFormatException.class, error.getCause(), "Nguyên nhân phải là ID sai");
         verifyNoInteractions(categoryDAO);
     }
 
@@ -349,11 +351,10 @@ public class AdminCategoryControllerTest {
         when(categoryDAO.categories(false)).thenThrow(databaseError);
 
         // 2. Xem danh sách và bắt ngoại lệ
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doGet(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doGet(request, response));
 
         // 3. Kiểm tra nguyên nhân
         assertSame(databaseError, error.getCause(), "Phải giữ nguyên lỗi SQL gốc");
     }
-
 }

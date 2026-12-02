@@ -1,10 +1,12 @@
 package com.poly.sof309.ui.listeners;
 
 import com.poly.sof309.ui.tests.BaseUiTest;
-import java.nio.file.*;
-import java.util.UUID;
+
 import org.openqa.selenium.*;
 import org.testng.*;
+
+import java.nio.file.*;
+import java.util.UUID;
 
 public class ScreenshotListener implements ITestListener, IConfigurationListener {
     @Override

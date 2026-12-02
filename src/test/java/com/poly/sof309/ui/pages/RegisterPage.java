@@ -22,8 +22,8 @@ public class RegisterPage extends BasePage {
         wait.until(ExpectedConditions.visibilityOfElementLocated(nameInput));
     }
 
-    public void register(String name, String phone, String email,
-                         String password, String confirmation) {
+    public void register(
+            String name, String phone, String email, String password, String confirmation) {
         fill(nameInput, name);
         fill(phoneInput, phone);
         fill(emailInput, email);

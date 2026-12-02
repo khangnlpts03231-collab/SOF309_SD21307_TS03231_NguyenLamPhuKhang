@@ -1,8 +1,9 @@
 package com.poly.sof309.ui.pages;
 
-import java.util.List;
 import org.openqa.selenium.*;
 import org.openqa.selenium.support.ui.*;
+
+import java.util.List;
 
 public class CategoryPage extends BasePage {
     private final By form = By.cssSelector("#categoryFormBox form");
@@ -14,7 +15,9 @@ public class CategoryPage extends BasePage {
     private final By cells = By.tagName("td");
     private final By editLink = By.cssSelector("a[href*='?edit=']");
     private final By deleteButton = By.cssSelector("form:has(input[value='delete']) button");
-    private final By statusButton = By.cssSelector("form:has(input[value='hide']) button, form:has(input[value='show']) button");
+    private final By statusButton =
+            By.cssSelector(
+                    "form:has(input[value='hide']) button, form:has(input[value='show']) button");
 
     public CategoryPage(WebDriver driver, String baseUrl) {
         super(driver, baseUrl);

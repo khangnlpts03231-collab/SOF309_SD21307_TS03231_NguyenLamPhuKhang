@@ -22,3 +22,8 @@ Prompt triển khai: Đọc lộ trình Assignment và mã Celine hiện có. Gi
 Đối chiếu: AuthController, BaseController, ValidationUtil, JSP đăng ký/đăng nhập, CategoryPage và SQL mẫu. Maven dùng JUnit provider cho unit, TestNG provider cho Failsafe để hai framework cùng chạy. 79 ca Controller được giữ; bổ sung 3 test cho listener. Suite chính có 17 UI + 15 HTTP. Demo failure tách suite. Tài khoản khóa thực chỉ có unit mock; chưa tạo fixture khóa cho UI.
 
 Kiểm chứng: xem docs/minh-chung-tuan4/KET_QUA.md. Chạy trên Tomcat/SQL Server cá nhân và lưu bằng chứng thật là bước còn lại trước nghiệm thu. Dry-run không được dùng làm kết quả nghiệp vụ.
+
+
+## Tuần 4 — cập nhật 02/12/2026
+
+Đã bổ sung TestNG groups, DataProvider, CRUD phụ thuộc, listener và HTTP backend theo source dự án. Chi tiết yêu cầu, các phát hiện và kiểm chứng tại [04_testng_frontend_backend.md](04_testng_frontend_backend.md), [kết quả](../minh-chung-tuan4/KET_QUA.md).

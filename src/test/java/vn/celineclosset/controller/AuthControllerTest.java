@@ -1,9 +1,13 @@
 package vn.celineclosset.controller;
 
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
+
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -13,13 +17,12 @@ import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.MockedConstruction;
+
 import vn.celineclosset.dao.AccountDAO;
 import vn.celineclosset.util.PasswordUtil;
+
 import java.sql.SQLException;
 import java.util.Map;
-
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 
 @DisplayName("Celine Closet - Tài khoản")
 @Timeout(10)
@@ -37,8 +40,7 @@ public class AuthControllerTest {
         private String page;
 
         @Override
-        protected void view(HttpServletRequest request,
-                            HttpServletResponse response, String jsp) {
+        protected void view(HttpServletRequest request, HttpServletResponse response, String jsp) {
             page = jsp;
         }
     }
@@ -82,9 +84,8 @@ public class AuthControllerTest {
     })
     @Tag("boundary")
     @DisplayName("TC_JU_001-006 - Kiểm tra biên độ dài mật khẩu")
-    public void testDangKy_BienDoDaiMatKhau(String testCaseId,
-                                         String password,
-                                         boolean expectedValid) throws Exception {
+    public void testDangKy_BienDoDaiMatKhau(
+            String testCaseId, String password, boolean expectedValid) throws Exception {
         // 1. Chuẩn bị dữ liệu
         when(request.getParameter("password")).thenReturn(password);
         when(request.getParameter("confirmPassword")).thenReturn(password);
@@ -95,14 +96,17 @@ public class AuthControllerTest {
         // 3. Kiểm tra kết quả
         if (expectedValid) {
             String expectedHash = PasswordUtil.hash(password);
-            verify(accountDAO).register("QA Khang", "qa@example.com",
-                    expectedHash, "0912345678");
+            verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
             assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
             verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
             verify(request, never()).setAttribute(eq("error"), any());
         } else {
             assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-            verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+            verify(request)
+                    .setAttribute(
+                            "error",
+                            "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc"
+                                + " biệt !@#$%^&*.");
             verify(accountDAO, never()).register(any(), any(), any(), any());
             verify(response, never()).sendRedirect(anyString());
         }
@@ -130,7 +134,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -157,7 +165,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -184,7 +196,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -211,7 +227,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -238,7 +258,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -265,8 +289,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -294,8 +317,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -323,8 +345,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -352,8 +373,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -381,8 +401,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -410,8 +429,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -439,8 +457,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -468,8 +485,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -497,7 +513,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -524,7 +544,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -551,7 +575,11 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt !@#$%^&*.");
+        verify(request)
+                .setAttribute(
+                        "error",
+                        "Mật khẩu phải từ 8-32 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt"
+                            + " !@#$%^&*.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -578,7 +606,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -605,8 +635,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -634,7 +663,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -661,7 +692,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -688,7 +721,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -715,7 +750,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -742,8 +779,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -771,7 +807,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -798,7 +836,9 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         assertEquals("register.jsp", controller.page, "Dữ liệu sai phải giữ trang đăng ký");
-        verify(request).setAttribute("error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
+        verify(request)
+                .setAttribute(
+                        "error", "Số điện thoại phải gồm đúng 10 chữ số và bắt đầu bằng số 0.");
         verify(accountDAO, never()).register(any(), any(), any(), any());
         verify(response, never()).sendRedirect(anyString());
     }
@@ -1047,8 +1087,7 @@ public class AuthControllerTest {
 
         // 3. Kiểm tra kết quả
         String expectedHash = PasswordUtil.hash(password);
-        verify(accountDAO).register("QA Khang", "qa@example.com",
-                expectedHash, "0912345678");
+        verify(accountDAO).register("QA Khang", "qa@example.com", expectedHash, "0912345678");
         assertEquals("login.jsp", controller.page, "Đăng ký đúng phải mở trang đăng nhập");
         verify(request).setAttribute("success", "Đăng ký thành công, bạn có thể đăng nhập.");
         verify(request, never()).setAttribute(eq("error"), any());
@@ -1127,8 +1166,8 @@ public class AuthControllerTest {
         when(accountDAO.emailExists(email)).thenThrow(databaseError);
 
         // 2. Gọi Controller và bắt ngoại lệ mong đợi
-        ServletException error = assertThrows(ServletException.class,
-                () -> controller.doPost(request, response));
+        ServletException error =
+                assertThrows(ServletException.class, () -> controller.doPost(request, response));
 
         // 3. Kiểm tra nguyên nhân
         assertSame(databaseError, error.getCause(), "Phải giữ nguyên lỗi SQL gốc");
@@ -1306,7 +1345,8 @@ public class AuthControllerTest {
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
         Map<String, Object> user = Map.of("maTK", 101, "vaiTro", "CUSTOMER");
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(user);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(user);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1328,7 +1368,8 @@ public class AuthControllerTest {
         when(request.getParameter("email")).thenReturn(email);
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(null);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(null);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1352,7 +1393,8 @@ public class AuthControllerTest {
         when(request.getParameter("email")).thenReturn(email);
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(null);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(null);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1376,7 +1418,8 @@ public class AuthControllerTest {
         when(request.getParameter("email")).thenReturn(email);
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(null);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(null);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1400,7 +1443,8 @@ public class AuthControllerTest {
         when(request.getParameter("email")).thenReturn(email);
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(null);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(null);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1424,7 +1468,8 @@ public class AuthControllerTest {
         when(request.getParameter("email")).thenReturn(email);
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(null);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(null);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1494,7 +1539,8 @@ public class AuthControllerTest {
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("customer01@example.com")).thenReturn(true);
         Map<String, Object> user = Map.of("maTK", 101, "vaiTro", "CUSTOMER");
-        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password))).thenReturn(user);
+        when(accountDAO.login("customer01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(user);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1563,7 +1609,8 @@ public class AuthControllerTest {
         when(request.getParameter("password")).thenReturn(password);
         when(accountDAO.emailExists("delivery01@example.com")).thenReturn(true);
         Map<String, Object> user = Map.of("maTK", 104, "vaiTro", "DELIVERY");
-        when(accountDAO.login("delivery01@example.com", PasswordUtil.hash(password))).thenReturn(user);
+        when(accountDAO.login("delivery01@example.com", PasswordUtil.hash(password)))
+                .thenReturn(user);
 
         // 2. Đăng nhập
         controller.doPost(request, response);
@@ -1573,5 +1620,4 @@ public class AuthControllerTest {
         verify(session).setAttribute("auth", user);
         verify(response).sendRedirect("/celine/admin/order-tracking");
     }
-
 }

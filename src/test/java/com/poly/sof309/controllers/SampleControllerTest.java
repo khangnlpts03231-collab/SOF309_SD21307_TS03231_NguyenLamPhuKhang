@@ -1,14 +1,14 @@
 package com.poly.sof309.controllers;
 
-import org.junit.jupiter.api.DisplayName;
-import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
 /**
- * =========================================================================
- * [Y3] FILE TEST MẪU BẰNG JUNIT 5 CHO CONTROLLER
- * Sinh viên tham khảo file này để viết unit test cho các hàm trong Controller/Service
- * dựa theo bộ Test Case đã thiết kế ở Y2 (trong file docs/TEST_CASES.md).
+ * ========================================================================= [Y3] FILE TEST MẪU BẰNG
+ * JUNIT 5 CHO CONTROLLER Sinh viên tham khảo file này để viết unit test cho các hàm trong
+ * Controller/Service dựa theo bộ Test Case đã thiết kế ở Y2 (trong file docs/TEST_CASES.md).
  * =========================================================================
  */
 public class SampleControllerTest {
@@ -19,7 +19,7 @@ public class SampleControllerTest {
         // Giả lập logic kiểm tra đăng nhập
         String username = "admin";
         String password = "123";
-        
+
         boolean isValidUser = authenticate(username, password);
         assertTrue(isValidUser, "Đăng nhập phải thành công với tài khoản đúng");
     }
@@ -39,4 +39,3 @@ public class SampleControllerTest {
         return "admin".equals(user) && "123".equals(pass);
     }
 }
-
