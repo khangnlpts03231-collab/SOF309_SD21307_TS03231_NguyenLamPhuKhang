@@ -1,9 +1,16 @@
-# Thành viên và repository
+# Thành viên và Repository (Tuần 5–6)
 
-| Thành viên | GitHub |
+| Thông tin | Chi tiết |
 |---|---|
-| Nguyễn Lâm Phú Khang | https://github.com/khangnlpts03231-collab/SOF309_SD21307_TS03231_NguyenLamPhuKhang |
-| Trần Ngọc Diễm Huyền | https://github.com/huyentndts03223-sudo/SOF309_SD21307_TS03223_TranNgocDiemHuyen |
-| Nguyễn Quang Khải | https://github.com/khainqts032260-dot/SOF309_SD2001_TS03226_NguyenQuangKhai |
+| **Họ và tên** | Nguyễn Lâm Phú Khang |
+| **MSSV** | `TS03231` |
+| **Lớp** | `SD21307` |
+| **Email Git** | `khangnlpts03231@gmail.com` |
+| **Dự án** | Celine Closet |
+| **GitHub Repo** | https://github.com/khangnlpts03231-collab/SOF309_SD21307_TS03231_NguyenLamPhuKhang |
 
-CHAY_TUAN4.cmd chỉ chạy kiểm thử. DANG_GITHUB.cmd chỉ chạy khi muốn đăng mã/tài liệu; chọn đúng người và đăng nhập GitHub của người đó. Không chia sẻ token hoặc mật khẩu GitHub trong file. Bộ Celine dùng chung source cho Khang, Huyền, Khải. Các bộ còn lại giữ đúng dự án riêng.
+*(Dự án Celine Closet dùng chung mã nguồn web cho 3 thành viên Khang – Huyền – Khải; mỗi thành viên nộp trên repository cá nhân riêng bằng file `DANG_GITHUB.cmd` trong thư mục của mình.)*
+
+## Lưu ý vận hành
+- **Không chỉnh sửa mã nguồn web (`src/main/`)**: mọi cập nhật Tuần 5–6 chỉ nằm ở `.github/`, `src/test/`, `testng*.xml`, `database/` và `docs/`.
+- Chạy `DANG_GITHUB.cmd` để tự động đẩy toàn bộ phần Tuần 5–6 lên đúng repository của **Nguyễn Lâm Phú Khang** (không ghi đè `src/main/`, tự bỏ qua `target/` và file `.cmd`).

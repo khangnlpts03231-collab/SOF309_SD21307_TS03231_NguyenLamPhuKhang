@@ -1,4 +1,4 @@
-name: CI Automation Test
+name: CI Automation Test Suite
 
 on:
   push:
@@ -22,13 +22,30 @@ jobs:
         distribution: 'temurin'
         cache: maven
 
-    - name: Run Tests
-      run: mvn clean test
+    - name: Verify Google Chrome on Ubuntu Runner
+      run: |
+        if command -v google-chrome >/dev/null 2>&1; then
+          google-chrome --version
+        else
+          sudo apt-get update
+          sudo apt-get install -y wget gnupg
+          wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo gpg --dearmor -o /usr/share/keyrings/google-chrome.gpg
+          echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+          sudo apt-get update
+          sudo apt-get install -y google-chrome-stable
+          google-chrome --version
+        fi
 
-    - name: Upload Test Report
+    - name: Run JUnit 5 & Chrome Headless CI Suite
+      run: mvn -B -Pui verify -Dtestng.suite=testng-ci.xml -Dheadless=true
+
+    - name: Upload Test Report & Screenshots
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: test-reports
-        path: target/surefire-reports/
-
+        name: test-execution-results
+        if-no-files-found: warn
+        path: |
+          target/surefire-reports/
+          target/failsafe-reports/
+          screenshots/

@@ -17,15 +17,31 @@ public abstract class BasePage {
     }
 
     protected void fill(By locator, String value) {
-        WebElement input = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
+        WebElement input = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        scrollTo(input);
+        wait.until(ExpectedConditions.visibilityOf(input));
         pauseForDemo();
         input.clear();
         input.sendKeys(value);
     }
 
     protected void click(By locator) {
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        scrollTo(element);
         pauseForDemo();
-        wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
+        try {
+            wait.until(ExpectedConditions.elementToBeClickable(element)).click();
+        } catch (ElementClickInterceptedException e) {
+            // Dự phòng: Nếu vẫn bị thanh header/footer che mất nút thì click bằng JS
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", element);
+        }
+    }
+
+    protected void scrollTo(WebElement element) {
+        ((JavascriptExecutor) driver).executeScript(
+            "arguments[0].scrollIntoView({behavior: 'instant', block: 'center'});",
+            element
+        );
     }
 
     private void pauseForDemo() {
@@ -40,6 +56,8 @@ public abstract class BasePage {
     }
 
     protected String text(By locator) {
-        return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+        WebElement element = wait.until(ExpectedConditions.presenceOfElementLocated(locator));
+        scrollTo(element);
+        return wait.until(ExpectedConditions.visibilityOf(element)).getText();
     }
 }
